@@ -1,0 +1,125 @@
+{
+  "name": "kompo-template-generator",
+  "displayName": "Kompo Template Generator",
+  "description": "VSCode extension to generate Kompo file templates",
+  "version": "1.1.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/kompo-template-generator"
+  },
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Snippets",
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:kompo.generateModal",
+    "onCommand:kompo.generateForm",
+    "onCommand:kompo.generateTable",
+    "onLanguage:php"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "kompo.generateModal",
+        "title": "Generate Kompo Modal",
+        "category": "Kompo"
+      },
+      {
+        "command": "kompo.generateForm",
+        "title": "Generate Kompo Form",
+        "category": "Kompo"
+      },
+      {
+        "command": "kompo.generateTable",
+        "title": "Generate Kompo Table",
+        "category": "Kompo"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "when": "explorerResourceIsFolder",
+          "command": "kompo.generateModal",
+          "group": "2_workspace@1"
+        },
+        {
+          "when": "explorerResourceIsFolder",
+          "command": "kompo.generateForm",
+          "group": "2_workspace@2"
+        },
+        {
+          "when": "explorerResourceIsFolder",
+          "command": "kompo.generateTable",
+          "group": "2_workspace@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "kompo.generateModal",
+          "when": "workspaceFolderCount > 0"
+        },
+        {
+          "command": "kompo.generateForm",
+          "when": "workspaceFolderCount > 0"
+        },
+        {
+          "command": "kompo.generateTable",
+          "when": "workspaceFolderCount > 0"
+        }
+      ]
+    },
+    "snippets": [
+      {
+        "language": "php",
+        "path": "./snippets/kompo.json"
+      }
+    ],
+    "configuration": {
+      "title": "Kompo Template Generator",
+      "properties": {
+        "kompoTemplateGenerator.baseNamespace": {
+          "type": "string",
+          "default": "App\\Kompo",
+          "description": "Base namespace for generated Kompo classes"
+        },
+        "kompoTemplateGenerator.autoOpenFile": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically open the generated file in the editor"
+        },
+        "kompoTemplateGenerator.customTemplates": {
+          "type": "object",
+          "description": "Custom templates for different Kompo types",
+          "properties": {
+            "modal": {
+              "type": "string",
+              "description": "Custom template for modals"
+            },
+            "form": {
+              "type": "string",
+              "description": "Custom template for forms"
+            },
+            "table": {
+              "type": "string",
+              "description": "Custom template for tables"
+            }
+          }
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "typescript": "^4.9.4"
+  }
+}
